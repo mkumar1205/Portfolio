@@ -14,7 +14,7 @@ app.use(express.static(path.join(__dirname, "public")));
 // Persistence helper for incoming contact inquiries
 function saveMessageLocally(entry) {
   try {
-    const dataDir = path.join(__dirname, "data");
+    const dataDir = process.env.VERCEL ? path.join("/tmp", "portfolio_data") : path.join(__dirname, "data");
     if (!fs.existsSync(dataDir)) {
       fs.mkdirSync(dataDir, { recursive: true });
     }
